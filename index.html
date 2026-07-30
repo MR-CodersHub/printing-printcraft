@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrintCraft Studio — Premium Printing &amp; Branding Agency</title>
+  <meta name="description" content="Elevate your brand with PrintCraft — premium print solutions for business cards, brochures, banners, merchandise, and corporate branding. Shop by business need." />
+  <meta name="keywords" content="printing services, business cards, brochures, banners, corporate printing, branded merchandise, custom packaging, B2B printing" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/rtl.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <style>
+    /* ══════════════════════════════
+       VIOLET THEME OVERRIDES
+    ══════════════════════════════ */
+    body {
+      background: var(--obsidian);
+      color: var(--text-primary);
+    }
+
+    /* ── Category Tabs ── */
+    .category-section {
+      padding: clamp(4rem,8vw,6rem) 0 0;
+      background: var(--bg-primary);
+    }
+    .category-tabs {
+      display: flex;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-8);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: var(--space-3);
+    }
+    .cat-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: 0.625rem 1.5rem;
+      font-size: var(--text-sm);
+      font-weight: var(--weight-semibold);
+      letter-spacing: var(--tracking-wide);
+      border-radius: var(--radius-full);
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition-base);
+      font-family: var(--font-body);
+    }
+    .cat-tab .cat-tab__icon {
+      display: inline-flex;
+      align-items: center;
+    }
+    .cat-tab:hover {
+      border-color: var(--violet-light);
+      color: var(--violet-light);
+      background: rgba(124,58,237,0.08);
+    }
+    .cat-tab.active {
+      background: var(--grad-violet);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: var(--shadow-violet);
+    }
+
+    /* ── Filter Bar ── */
+    .filter-bar {
+      display: flex;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: var(--space-8);
+      padding: var(--space-4) var(--space-6);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+    }
+    .filter-bar__label {
+      font-size: var(--text-xs);
+      font-weight: var(--weight-semibold);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .filter-bar__divider {
+      width: 1px;
+      height: 24px;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+    .filter-group {
+      display: flex;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .filter-group__label {
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0.35rem 0.875rem;
+      font-size: var(--text-xs);
+      font-weight: var(--weight-medium);
+      border-radius: var(--radius-full);
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition-base);
+      font-family: var(--font-body);
+    }
+    .filter-chip:hover {
+      border-color: var(--violet-light);
+      color: var(--violet-light);
+    }
+    .filter-chip.active {
+      background: rgba(124,58,237,0.2);
+      border-color: var(--violet-light);
+      color: var(--violet-light);
+    }
+    .filter-clear {
+      margin-left: auto;
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: var(--font-body);
+      transition: color var(--transition-fast);
+    }
+    .filter-clear:hover { color: var(--violet-light); }
+
+    /* ── Products Grid ── */
+    .products-section {
+      padding: var(--space-8) 0 clamp(5rem,10vw,8rem);
+      background: var(--bg-primary);
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: var(--space-5);
+    }
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      cursor: pointer;
+      transition: all var(--transition-base);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg), var(--shadow-glow);
+    }
+    .product-card__badge {
+      position: absolute;
+      top: var(--space-4);
+      left: var(--space-4);
+      z-index: 2;
+      display: inline-flex;
+      gap: var(--space-1);
+    }
+    .badge--popular {
+      padding: 0.25rem 0.625rem;
+      font-size: 0.65rem;
+      font-weight: var(--weight-bold);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      border-radius: var(--radius-full);
+      background: var(--grad-fuchsia);
+      color: #fff;
+    }
+    .badge--bestseller {
+      padding: 0.25rem 0.625rem;
+      font-size: 0.65rem;
+      font-weight: var(--weight-bold);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+    }
+    .badge--new {
+      padding: 0.25rem 0.625rem;
+      font-size: 0.65rem;
+      font-weight: var(--weight-bold);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      border-radius: var(--radius-full);
+      background: var(--grad-violet);
+      color: #fff;
+    }
+    .product-card__img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s var(--ease-out-expo);
+    }
+    .product-card:hover .product-card__img {
+      transform: scale(1.06);
+    }
+    .product-card__img-wrap {
+      overflow: hidden;
+      position: relative;
+    }
+    .product-card__img-overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--grad-overlay);
+      opacity: 0;
+      transition: opacity var(--transition-base);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .product-card:hover .product-card__img-overlay {
+      opacity: 1;
+    }
+    .product-card__quick-view {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: 0.625rem 1.25rem;
+      background: rgba(17,13,30,0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-full);
+      color: var(--violet-light);
+      font-size: var(--text-xs);
+      font-weight: var(--weight-semibold);
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      transform: translateY(8px);
+      transition: all var(--transition-base);
+      opacity: 0;
+    }
+    .product-card:hover .product-card__quick-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .product-card__body {
+      padding: var(--space-5) var(--space-6);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-card__category {
+      font-size: var(--text-xs);
+      font-weight: var(--weight-semibold);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      color: var(--violet-light);
+      margin-bottom: var(--space-2);
+    }
+    .product-card__name {
+      font-family: var(--font-display);
+      font-size: var(--text-md);
+      font-weight: var(--weight-bold);
+      color: var(--text-primary);
+      margin-bottom: var(--space-2);
+      line-height: var(--leading-snug);
+    }
+    .product-card__desc {
+      font-size: var(--text-xs);
+      color: var(--text-secondary);
+      line-height: var(--leading-relaxed);
+      margin-bottom: var(--space-4);
+      flex: 1;
+    }
+    .product-card__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--border);
+    }
+    .product-card__price {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      font-weight: var(--weight-black);
+      background: var(--grad-text-violet);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .product-card__price-from {
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+    .product-card__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-full);
+      background: var(--grad-violet);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: all var(--transition-base);
+      box-shadow: var(--shadow-violet);
+    }
+    .product-card__btn:hover {
+      transform: scale(1.12);
+      box-shadow: 0 8px 24px rgba(124,58,237,0.5);
+    }
+    .product-card.hidden {
+      display: none;
+    }
+
+    /* ── Trusted Brands ── */
+    .brands-section {
+      padding: clamp(4rem,8vw,6rem) 0;
+      background: var(--graphite);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .brands-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: var(--space-4);
+      align-items: center;
+      margin-top: var(--space-10);
+    }
+    .brand-logo-card {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-5) var(--space-4);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      transition: all var(--transition-base);
+      height: 80px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .brand-logo-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--grad-glass);
+      opacity: 0;
+      transition: opacity var(--transition-base);
+    }
+    .brand-logo-card:hover::before { opacity: 1; }
+    .brand-logo-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md), 0 0 24px rgba(124,58,237,0.12);
+    }
+    .brand-logo-text {
+      font-family: var(--font-display);
+      font-weight: var(--weight-black);
+      font-size: var(--text-lg);
+      letter-spacing: var(--tracking-tight);
+      position: relative;
+      z-index: 1;
+      transition: all var(--transition-base);
+    }
+    .brand-logo-card:hover .brand-logo-text {
+      transform: scale(1.05);
+    }
+
+    /* Brand color theming */
+    .brand--vistaprint .brand-logo-text { color: #0033A0; }
+    .brand--moo .brand-logo-text { color: #E53333; }
+    .brand--canva .brand-logo-text {
+      background: linear-gradient(135deg, #00C4CC, #7B2FF7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .brand--hp .brand-logo-text { color: #0096D6; }
+    .brand--adobe .brand-logo-text { color: #FF0000; }
+    .brand--epson .brand-logo-text { color: #0EA0E0; }
+
+    /* ── Product Modal ── */
+    .product-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10,8,18,0.88);
+      backdrop-filter: blur(12px);
+      z-index: var(--z-modal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-6);
+      opacity: 0;
+      visibility: hidden;
+      transition: all var(--transition-slow);
+    }
+    .product-modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .product-modal {
+      background: var(--graphite-mid);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-2xl);
+      max-width: 900px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      transform: translateY(20px) scale(0.97);
+      transition: transform var(--transition-slow);
+      box-shadow: var(--shadow-xl), 0 0 80px rgba(124,58,237,0.2);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .product-modal-overlay.active .product-modal {
+      transform: translateY(0) scale(1);
+    }
+    .product-modal__img-wrap {
+      position: relative;
+      min-height: 400px;
+    }
+    .product-modal__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .product-modal__img-badge {
+      position: absolute;
+      top: var(--space-5);
+      left: var(--space-5);
+      display: flex;
+      gap: var(--space-2);
+    }
+    .product-modal__body {
+      padding: var(--space-10) var(--space-8);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .product-modal__close {
+      position: absolute;
+      top: var(--space-5);
+      right: var(--space-5);
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-full);
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: all var(--transition-base);
+    }
+    .product-modal__close:hover {
+      background: rgba(124,58,237,0.2);
+      border-color: var(--violet-light);
+      color: var(--violet-light);
+    }
+    .product-modal__category {
+      font-size: var(--text-xs);
+      font-weight: var(--weight-semibold);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      color: var(--violet-light);
+      margin-bottom: var(--space-3);
+    }
+    .product-modal__name {
+      font-family: var(--font-display);
+      font-size: var(--text-3xl);
+      font-weight: var(--weight-black);
+      line-height: var(--leading-snug);
+      color: var(--text-primary);
+      margin-bottom: var(--space-4);
+      letter-spacing: var(--tracking-tight);
+    }
+    .product-modal__price-wrap {
+      margin-bottom: var(--space-5);
+    }
+    .product-modal__price-from {
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .product-modal__price {
+      font-family: var(--font-display);
+      font-size: var(--text-4xl);
+      font-weight: var(--weight-black);
+      background: var(--grad-text-violet);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .product-modal__desc {
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      line-height: var(--leading-relaxed);
+      margin-bottom: var(--space-6);
+    }
+    .product-modal__specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3);
+      margin-bottom: var(--space-8);
+    }
+    .product-modal__spec {
+      padding: var(--space-3) var(--space-4);
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+    .product-modal__spec-label {
+      font-size: 0.65rem;
+      font-weight: var(--weight-semibold);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+    .product-modal__spec-value {
+      font-size: var(--text-sm);
+      font-weight: var(--weight-semibold);
+      color: var(--text-primary);
+    }
+    .product-modal__actions {
+      display: flex;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    /* ── Shop by Business Needs ── */
+    .business-needs-section {
+      padding: clamp(5rem,10vw,8rem) 0;
+      background: var(--graphite);
+      position: relative;
+      overflow: hidden;
+    }
+    .business-needs-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--grad-mesh);
+      pointer-events: none;
+    }
+    .business-needs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: var(--space-4);
+      margin-top: var(--space-12);
+    }
+    .need-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-8);
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition-base);
+      position: relative;
+      overflow: hidden;
+    }
+    .need-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--grad-violet);
+      transform: scaleX(0);
+      transition: transform var(--transition-base);
+    }
+    .need-card:hover::before { transform: scaleX(1); }
+    .need-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg), var(--shadow-glow);
+    }
+    .icon-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-lg);
+      background: var(--grad-violet);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--space-5);
+      color: #fff;
+      box-shadow: var(--shadow-violet);
+    }
+    .icon-circle svg {
+      width: 22px;
+      height: 22px;
+    }
+    .need-card__title {
+      font-family: var(--font-display);
+      font-size: var(--text-md);
+      font-weight: var(--weight-bold);
+      color: var(--text-primary);
+      margin-bottom: var(--space-2);
+    }
+    .need-card__desc {
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      line-height: var(--leading-relaxed);
+      margin-bottom: var(--space-4);
+    }
+    .need-card__count {
+      font-size: var(--text-xs);
+      color: var(--violet-light);
+      font-weight: var(--weight-semibold);
+      letter-spacing: var(--tracking-wide);
+    }
+
+    /* ── Testimonial avatar ring ── */
+    .avatar-ring {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--grad-violet);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: var(--weight-black);
+      font-size: 1.1rem;
+      color: #fff;
+    }
+
+    /* No-results */
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: var(--space-16) 0;
+      color: var(--text-muted);
+    }
+    .no-results h3 {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      margin-bottom: var(--space-3);
+      color: var(--text-secondary);
+    }
+
+    /* ── Results count ── */
+    .results-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-5);
+      flex-wrap: wrap;
+      gap: var(--space-3);
+    }
+    .results-count {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+    }
+    .results-count strong {
+      color: var(--violet-light);
+      font-weight: var(--weight-bold);
+    }
+    .sort-select {
+      padding: 0.5rem 1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-full);
+      color: var(--text-secondary);
+      font-size: var(--text-xs);
+      font-family: var(--font-body);
+      cursor: pointer;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 1024px) {
+      .brands-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .product-modal { grid-template-columns: 1fr; }
+      .product-modal__img-wrap { min-height: 240px; }
+      .brands-grid { grid-template-columns: repeat(2, 1fr); }
+      .filter-bar { gap: var(--space-2); padding: var(--space-3) var(--space-4); }
+    }
+    @media (max-width: 480px) {
+      .brands-grid { grid-template-columns: repeat(2, 1fr); }
+      .products-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- JS injects: noise overlay, cursor, loader, navbar, back-to-top -->
+
+<!-- ════════════════════════════════════════
+     1. HERO
+════════════════════════════════════════ -->
+<section class="page-hero" style="background-image: linear-gradient(135deg, var(--hero-overlay-start) 0%, var(--hero-overlay-end) 100%), url('assets/images/brand_identity.png'); background-size: cover; background-position: center; align-items:center; min-height:85vh;" aria-label="Hero">
+  <div class="page-hero__bg-text" aria-hidden="true" style="color:rgba(255,255,255,0.04);z-index:0;pointer-events:none;">PRINTCRAFT</div>
+  <!-- Violet orbs -->
+  <div style="position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;">
+    <div style="position:absolute;top:-80px;right:-100px;width:500px;height:500px;background:rgba(124,58,237,0.22);border-radius:50%;filter:blur(80px);animation:orbFloat 8s ease-in-out infinite;"></div>
+    <div style="position:absolute;bottom:60px;left:8%;width:320px;height:320px;background:rgba(224,64,251,0.1);border-radius:50%;filter:blur(80px);animation:orbFloat 10s ease-in-out 3s infinite;"></div>
+  </div>
+  <div class="container">
+    <div class="page-hero__content" style="max-width:800px;position:relative;z-index:1;">
+      <div class="section-label" style="margin-bottom:var(--space-6);">
+        <span style="width:24px;height:1px;background:var(--grad-fuchsia);display:inline-block;"></span>
+        Premium Print &amp; Brand Studio
+      </div>
+      <h1 class="page-hero__title" style="font-size:clamp(2.5rem,6vw,5rem);line-height:1.05;max-width:720px">
+        Premium Print.<br>
+        <span style="background:var(--grad-text-violet);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Unforgettable Brands.</span>
+      </h1>
+      <p class="page-hero__subtitle" style="margin-top:var(--space-6);font-size:clamp(0.9rem,1.4vw,1.1rem);max-width:560px">
+        From bespoke business cards to full-scale corporate identities — we transform brands into unforgettable experiences through the art of premium print.
+      </p>
+      <div style="display:flex;gap:var(--space-4);flex-wrap:wrap;margin-top:var(--space-10)">
+        <a href="services.html" class="btn btn--primary btn--lg">Start Your Project →</a>
+        <a href="gallery.html" class="btn btn--outline btn--lg">Explore Our Work</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     2. STATS COUNTER
+════════════════════════════════════════ -->
+<section class="stats-section" aria-label="Company statistics">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-number" data-count="2500" data-suffix="+">0+</div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div class="stat-item reveal" data-delay="100">
+        <div class="stat-number" data-count="15000" data-suffix="+">0+</div>
+        <div class="stat-label">Projects Delivered</div>
+      </div>
+      <div class="stat-item reveal" data-delay="200">
+        <div class="stat-number" data-count="12">0</div>
+        <div class="stat-label">Years of Excellence</div>
+      </div>
+      <div class="stat-item reveal" data-delay="300">
+        <div class="stat-number" data-count="99.8" data-suffix="%">0%</div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     3. MARQUEE TICKER
+════════════════════════════════════════ -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <div class="marquee-item"><span><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg></span> Business Cards</div>
+    <div class="marquee-item"><span><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg></span> Flyers &amp; Brochures</div>
+    <div class="marquee-item"><span><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg></span> Roll-Up Banners</div>
+    <div class="marquee-item"><span><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg></span> Stickers &amp; Labels</div>
+    <div class="marquee-item"><span><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg></span> Custom Packaging</div>
+    <div class="marquee-item"><span><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg></span> Corporate Merchandise</div>
+    <div class="marquee-item"><span><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg></span> Branded Apparel</div>
+    <div class="marquee-item"><span><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg></span> Corporate Branding</div>
+    <div class="marquee-item"><span><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg></span> Promotional Products</div>
+    <div class="marquee-item"><span><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg></span> Business Cards</div>
+    <div class="marquee-item"><span><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg></span> Flyers &amp; Brochures</div>
+    <div class="marquee-item"><span><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg></span> Roll-Up Banners</div>
+    <div class="marquee-item"><span><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg></span> Stickers &amp; Labels</div>
+    <div class="marquee-item"><span><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg></span> Custom Packaging</div>
+    <div class="marquee-item"><span><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg></span> Corporate Merchandise</div>
+    <div class="marquee-item"><span><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg></span> Branded Apparel</div>
+    <div class="marquee-item"><span><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg></span> Corporate Branding</div>
+    <div class="marquee-item"><span><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg></span> Promotional Products</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     4. SHOP BY BUSINESS NEEDS
+════════════════════════════════════════ -->
+<section class="business-needs-section" id="shop-by-need" aria-labelledby="needsHeading">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:0;position:relative;z-index:1;">
+      <div class="section-label" style="justify-content:center">Shop by Need</div>
+      <h2 class="section-title" id="needsHeading">Shop by <span>Business Need</span></h2>
+      <p class="section-subtitle" style="margin:0 auto">Find the perfect print solution tailored to your specific business goals and industry requirements.</p>
+    </div>
+    <div class="business-needs-grid">
+      <div class="need-card reveal stagger-child" data-need="brand" onclick="filterByNeed('brand')">
+        <span class="icon-circle"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+        <div class="need-card__title">Brand Identity</div>
+        <p class="need-card__desc">Establish a consistent, professional visual presence across all touchpoints.</p>
+        <div class="need-card__count">12 Products →</div>
+      </div>
+      <div class="need-card reveal stagger-child" data-need="marketing" onclick="filterByNeed('marketing')">
+        <span class="icon-circle"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14.5A3.5 3.5 0 0 1 17.5 18h-3L9 21v-7H7.5A3.5 3.5 0 0 1 4 10.5v-1A3.5 3.5 0 0 1 7.5 6h10A3.5 3.5 0 0 1 21 9.5v5Z"/><line x1="4" y1="17" x2="8" y2="13"/></svg></span>
+        <div class="need-card__title">Marketing &amp; Promotion</div>
+        <p class="need-card__desc">Drive awareness and generate leads with high-impact printed marketing materials.</p>
+        <div class="need-card__count">8 Products →</div>
+      </div>
+      <div class="need-card reveal stagger-child" data-need="events" onclick="filterByNeed('events')">
+        <span class="icon-circle"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+        <div class="need-card__title">Events &amp; Trade Shows</div>
+        <p class="need-card__desc">Stand out at exhibitions, conferences and retail environments with large-format print.</p>
+        <div class="need-card__count">6 Products →</div>
+      </div>
+      <div class="need-card reveal stagger-child" data-need="packaging" onclick="filterByNeed('packaging')">
+        <span class="icon-circle"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 9.4 7.55 4.24"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg></span>
+        <div class="need-card__title">Packaging &amp; Unboxing</div>
+        <p class="need-card__desc">Create a premium product experience that customers share and remember.</p>
+        <div class="need-card__count">5 Products →</div>
+      </div>
+      <div class="need-card reveal stagger-child" data-need="gifting" onclick="filterByNeed('gifting')">
+        <span class="icon-circle"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></span>
+        <div class="need-card__title">Corporate Gifting</div>
+        <p class="need-card__desc">Branded merchandise and gifts that build lasting relationships with clients &amp; staff.</p>
+        <div class="need-card__count">9 Products →</div>
+      </div>
+      <div class="need-card reveal stagger-child" data-need="retail" onclick="filterByNeed('retail')">
+        <span class="icon-circle"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
+        <div class="need-card__title">Retail &amp; Point of Sale</div>
+        <p class="need-card__desc">In-store signage, labels, and displays that convert browsers into buyers.</p>
+        <div class="need-card__count">7 Products →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     5. PRODUCT CATALOG WITH FILTERS
+════════════════════════════════════════ -->
+<section class="category-section" id="products" aria-labelledby="catalogHeading">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:2rem;margin-bottom:var(--space-8)">
+      <div>
+        <div class="section-label">Our Products</div>
+        <h2 class="section-title" id="catalogHeading" style="margin-bottom:0">
+          Print <span>Catalog</span>
+        </h2>
+      </div>
+      <a href="services.html" class="btn btn--outline">View All Services →</a>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="category-tabs" role="tablist" aria-label="Product categories">
+      <button class="cat-tab active" data-category="all" id="cat-all" role="tab" aria-selected="true">
+        <span class="cat-tab__icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span> All Products
+      </button>
+      <button class="cat-tab" data-category="popular" id="cat-popular" role="tab" aria-selected="false">
+        <span class="cat-tab__icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 13 17.77 7.82 21.02 9 14.14 4 9.27 10.91 8.26 13 2"/></svg></span> Popular
+      </button>
+      <button class="cat-tab" data-category="bestseller" id="cat-bestseller" role="tab" aria-selected="false">
+        <span class="cat-tab__icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l1.09 6.26L19 9.27l-4.5 4.14L15.82 21 12 17.77 8.18 21 9.5 13.41 5 9.27l5.91-1.01L12 2z"/></svg></span> Best Sellers
+      </button>
+      <button class="cat-tab" data-category="print" id="cat-print" role="tab" aria-selected="false">
+        <span class="cat-tab__icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg></span> Print Materials
+      </button>
+      <button class="cat-tab" data-category="signage" id="cat-signage" role="tab" aria-selected="false">
+        <span class="cat-tab__icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span> Signage &amp; Display
+      </button>
+      <button class="cat-tab" data-category="merchandise" id="cat-merchandise" role="tab" aria-selected="false">
+        <span class="cat-tab__icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-4a2 2 0 0 1-2-2V3a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2a2 2 0 0 1-2 2H4"/><path d="M4 7v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7"/></svg></span> Merchandise
+      </button>
+      <button class="cat-tab" data-category="packaging" id="cat-packaging" role="tab" aria-selected="false">
+        <span class="cat-tab__icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 9.4 7.55 4.24"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg></span> Packaging
+      </button>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar" aria-label="Product filters">
+      <span class="filter-bar__label"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg> Filter</span>
+      <div class="filter-bar__divider"></div>
+
+      <div class="filter-group">
+        <span class="filter-group__label">Print Type:</span>
+        <button class="filter-chip active" data-filter="printType" data-value="all">All</button>
+        <button class="filter-chip" data-filter="printType" data-value="digital">Digital</button>
+        <button class="filter-chip" data-filter="printType" data-value="offset">Offset</button>
+        <button class="filter-chip" data-filter="printType" data-value="largeformat">Large Format</button>
+        <button class="filter-chip" data-filter="printType" data-value="embroidery">Embroidery</button>
+      </div>
+
+      <div class="filter-bar__divider"></div>
+
+      <div class="filter-group">
+        <span class="filter-group__label">Business Need:</span>
+        <button class="filter-chip active" data-filter="businessNeed" data-value="all">All</button>
+        <button class="filter-chip" data-filter="businessNeed" data-value="brand">Branding</button>
+        <button class="filter-chip" data-filter="businessNeed" data-value="marketing">Marketing</button>
+        <button class="filter-chip" data-filter="businessNeed" data-value="events">Events</button>
+        <button class="filter-chip" data-filter="businessNeed" data-value="gifting">Gifting</button>
+        <button class="filter-chip" data-filter="businessNeed" data-value="packaging">Packaging</button>
+      </div>
+
+      <button class="filter-clear" id="clearFilters" onclick="clearAllFilters()"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Clear all</button>
+    </div>
+  </div>
+</section>
+
+<section class="products-section" aria-label="Product listings">
+  <div class="container">
+    <!-- Results meta -->
+    <div class="results-meta">
+      <div class="results-count">Showing <strong id="resultsCount">8</strong> products</div>
+      <select class="sort-select" id="sortSelect" onchange="sortProducts(this.value)" aria-label="Sort products">
+        <option value="featured">Sort: Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="popular">Most Popular</option>
+      </select>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="products-grid" id="productsGrid">
+
+      <!-- Product 1: Business Cards -->
+      <article class="product-card reveal"
+        data-category="print"
+        data-tags="bestseller popular brand marketing"
+        data-print-type="digital offset"
+        data-business-need="brand marketing"
+        data-price="49"
+        data-name="Premium Business Cards"
+        data-desc="Make a lasting first impression with our premium business cards. Available in matte, gloss, soft-touch, foil, and spot UV finishes. FSC-certified paper stocks, Heidelberg press quality."
+        data-specs='[["Paper Stock","350gsm C2S"],["Sizes","90×54mm Standard"],["Min Qty","100 Cards"],["Turnaround","2–3 Days"]]'
+        onclick="openProductModal(this)"
+      >
+        <div class="product-card__badge">
+          <span class="badge--bestseller">Best Seller</span>
+          <span class="badge--popular"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:3px"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg> Popular</span>
+        </div>
+        <div class="product-card__img-wrap">
+          <img class="product-card__img" src="assets/images/product_business_cards.png" alt="Premium Business Cards" loading="lazy">
+          <div class="product-card__img-overlay">
+            <div class="product-card__quick-view"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Quick View</div>
+          </div>
+        </div>
+        <div class="product-card__body">
+          <div class="product-card__category">Print Materials · Brand Identity</div>
+          <h3 class="product-card__name">Premium Business Cards</h3>
+          <p class="product-card__desc">Matte, gloss, soft-touch, foil, spot UV — crafted to leave an unforgettable first impression with clients.</p>
+          <div class="product-card__footer">
+            <div>
+              <div class="product-card__price-from">From</div>
+              <div class="product-card__price">AED 49</div>
+            </div>
+            <button class="product-card__btn" aria-label="View Premium Business Cards">→</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Product 2: Brochures -->
+      <article class="product-card reveal"
+        data-category="print"
+        data-tags="popular marketing"
+        data-print-type="offset digital"
+        data-business-need="marketing brand"
+        data-price="129"
+        data-name="Corporate Brochures"
+        data-desc="Editorial-quality tri-fold, bi-fold, and multi-page brochures that communicate your brand story with clarity. Full colour digital and offset printing with premium finishes."
+        data-specs='[["Paper Stock","170gsm Gloss"],["Sizes","A4, A5, DL"],["Min Qty","50 Copies"],["Turnaround","3–5 Days"]]'
+        onclick="openProductModal(this)"
+      >
+        <div class="product-card__badge">
+          <span class="badge--popular"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:3px"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg> Popular</span>
+        </div>
+        <div class="product-card__img-wrap">
+          <img class="product-card__img" src="assets/images/product_brochure.png" alt="Corporate Brochures" loading="lazy">
+          <div class="product-card__img-overlay">
+            <div class="product-card__quick-view"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Quick View</div>
+          </div>
+        </div>
+        <div class="product-card__body">
+          <div class="product-card__category">Print Materials · Marketing</div>
+          <h3 class="product-card__name">Corporate Brochures</h3>
+          <p class="product-card__desc">Editorial-quality marketing collateral that communicates your brand story with visual clarity.</p>
+          <div class="product-card__footer">
+            <div>
+              <div class="product-card__price-from">From</div>
+              <div class="product-card__price">AED 129</div>
+            </div>
+            <button class="product-card__btn" aria-label="View Corporate Brochures">→</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Product 3: Roll-Up Banners -->
+      <article class="product-card reveal"
+        data-category="signage"
+        data-tags="bestseller events"
+        data-print-type="largeformat"
+        data-business-need="events marketing"
+        data-price="199"
+        data-name="Roll-Up Banners"
+        data-desc="Portable, premium retractable banners for trade shows, events, retail and corporate presentations. Includes durable aluminium base with soft-carry bag."
+        data-specs='[["Print Size","800×2000mm"],["Material","Premium PVC"],["Min Qty","1 Unit"],["Turnaround","1–2 Days"]]'
+        onclick="openProductModal(this)"
+      >
+        <div class="product-card__badge">
+          <span class="badge--bestseller">Best Seller</span>
+        </div>
+        <div class="product-card__img-wrap">
+          <img class="product-card__img" src="assets/images/product_banner.png" alt="Roll-Up Banners" loading="lazy">
+          <div class="product-card__img-overlay">
+            <div class="product-card__quick-view"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Quick View</div>
+          </div>
+        </div>
+        <div class="product-card__body">
+          <div class="product-card__category">Signage &amp; Display · Events</div>
+          <h3 class="product-card__name">Roll-Up Banners</h3>
+          <p class="product-card__desc">Portable, premium retractable banners for events, trade shows, retail and corporate presentations.</p>
+          <div class="product-card__footer">
+            <div>
+              <div class="product-card__price-from">From</div>
+              <div class="product-card__price">AED 199</div>
+            </div>
+            <button class="product-card__btn" aria-label="View Roll-Up Banners">→</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Product 4: Custom Packaging -->
+      <article class="product-card reveal"
+        data-category="packaging"
+        data-tags="popular packaging"
+        data-print-type="offset digital"
+        data-business-need="packaging brand"
+        data-price="349"
+        data-name="Custom Packaging Boxes"
+        data-desc="Bespoke branded boxes, bags, and packaging solutions that transform unboxing into a brand ritual. Available in rigid, folding carton, and kraft styles with full custom printing."
+        data-specs='[["Styles","Rigid, Folding, Kraft"],["Finish","Matte, Gloss, Foil"],["Min Qty","50 Units"],["Turnaround","7–10 Days"]]'
+        onclick="openProductModal(this)"
+      >
+        <div class="product-card__badge">
+          <span class="badge--popular"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:3px"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg> Popular</span>
+        </div>
+        <div class="product-card__img-wrap">
+          <img class="product-card__img" src="assets/images/product_packaging.png" alt="Custom Packaging Boxes" loading="lazy">
+          <div class="product-card__img-overlay">
+            <div class="product-card__quick-view"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Quick View</div>
+          </div>
+        </div>
+        <div class="product-card__body">
+          <div class="product-card__category">Packaging · Brand Identity</div>
+          <h3 class="product-card__name">Custom Packaging Boxes</h3>
+          <p class="product-card__desc">Bespoke boxes and packaging solutions that transform unboxing into a premium brand ritual.</p>
+          <div class="product-card__footer">
+            <div>
+              <div class="product-card__price-from">From</div>
+              <div class="product-card__price">AED 349</div>
+            </div>
+            <button class="product-card__btn" aria-label="View Custom Packaging Boxes">→</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Product 5: Branded Merchandise -->
+      <article class="product-card reveal"
+        data-category="merchandise"
+        data-tags="bestseller gifting"
+        data-print-type="embroidery digital"
+        data-business-need="gifting brand"
+        data-price="89"
+        data-name="Corporate Merchandise Pack"
+        data-desc="T-shirts, mugs, pens, tote bags and custom corporate merchandise — branded products that travel everywhere. Ideal for team gifts, client appreciation, and trade shows."
+        data-specs='[["Items","T-shirts, Mugs, Pens"],["Print","Embroidery, Screen"],["Min Qty","25 Pieces"],["Turnaround","5–7 Days"]]'
+        onclick="openProductModal(this)"
+      >
+        <div class="product-card__badge">
+          <span class="badge--bestseller">Best Seller</span>
+        </div>
+        <div class="product-card__img-wrap">
+          <img class="product-card__img" src="assets/images/product_merchandise.png" alt="Corporate Merchandise Pack" loading="lazy">
+          <div class="product-card__img-overlay">
+            <div class="product-card__quick-view"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Quick View</div>
+          </div>
+        </div>
+        <div class="product-card__body">
+          <div class="product-card__category">Merchandise · Corporate Gifting</div>
+          <h3 class="product-card__name">Corporate Merchandise Pack</h3>
+          <p class="product-card__desc">T-shirts, mugs, pens, tote bags and custom branded merchandise that travels everywhere.</p>
+          <div class="product-card__footer">
+            <div>
+              <div class="product-card__price-from">From</div>
+              <div class="product-card__price">AED 89</div>
+            </div>
+            <button class="product-card__btn" aria-label="View Corporate Merchandise Pack">→</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Product 6: Stickers & Labels -->
+      <article class="product-card reveal"
+        data-category="print"
+        data-tags="popular retail"
+        data-print-type="digital"
+        data-business-need="brand retail marketing"
+        data-price="39"
+        data-name="Custom Stickers & Labels"
+        data-desc="Custom die-cut stickers, product labels, packaging inserts and holographic labels — premium adhesive printing for retail and brand applications. Kiss-cut and through-cut available."
+        data-specs='[["Shapes","Die-cut, Round, Square"],["Material","Vinyl, Paper, Holo"],["Min Qty","50 Units"],["Turnaround","2–3 Days"]]'
+        onclick="openProductModal(this)"
+      >
+        <div class="product-card__badge">
+          <span class="badge--popular"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:3px"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg> Popular</span>
+        </div>
+        <div class="product-card__img-wrap">
+          <img class="product-card__img" src="assets/images/product_stickers.png" alt="Custom Stickers & Labels" loading="lazy">
+          <div class="product-card__img-overlay">
+            <div class="product-card__quick-view"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Quick View</div>
+          </div>
+        </div>
+        <div class="product-card__body">
+          <div class="product-card__category">Print Materials · Retail</div>
+          <h3 class="product-card__name">Custom Stickers &amp; Labels</h3>
+          <p class="product-card__desc">Custom die-cut stickers, product labels, and packaging inserts — premium adhesive printing.</p>
+          <div class="product-card__footer">
+            <div>
+              <div class="product-card__price-from">From</div>
+              <div class="product-card__price">AED 39</div>
+            </div>
+            <button class="product-card__btn" aria-label="View Custom Stickers & Labels">→</button>
+          </div>
+        </div>
+      </article>
+
+
+    </div><!-- /products-grid -->
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     6. TRUSTED BRANDS
+════════════════════════════════════════ -->
+<section class="brands-section" aria-labelledby="brandsHeading">
+  <div class="container">
+    <div style="text-align:center;position:relative;z-index:1;">
+      <div class="section-label" style="justify-content:center">Trusted Partners</div>
+      <h2 class="section-title" id="brandsHeading" style="margin-bottom:var(--space-4)">Powered by <span>Industry Leaders</span></h2>
+      <p class="section-subtitle" style="margin:0 auto;max-width:500px">We partner with the world's leading print and design technology brands to deliver uncompromising quality.</p>
+    </div>
+    <div class="brands-grid">
+      <div class="brand-logo-card brand--vistaprint reveal">
+        <div>
+          <div class="brand-logo-text">Vistaprint</div>
+          <div style="font-size:0.6rem;color:var(--text-muted);text-align:center;letter-spacing:0.1em;text-transform:uppercase;margin-top:4px">Partner</div>
+        </div>
+      </div>
+      <div class="brand-logo-card brand--moo reveal" data-delay="60">
+        <div>
+          <div class="brand-logo-text">MOO</div>
+          <div style="font-size:0.6rem;color:var(--text-muted);text-align:center;letter-spacing:0.1em;text-transform:uppercase;margin-top:4px">Certified</div>
+        </div>
+      </div>
+      <div class="brand-logo-card brand--canva reveal" data-delay="120">
+        <div>
+          <div class="brand-logo-text">Canva</div>
+          <div style="font-size:0.6rem;color:var(--text-muted);text-align:center;letter-spacing:0.1em;text-transform:uppercase;margin-top:4px">Approved</div>
+        </div>
+      </div>
+      <div class="brand-logo-card brand--hp reveal" data-delay="180">
+        <div style="text-align:center;">
+          <div class="brand-logo-text">HP</div>
+          <div style="font-size:0.6rem;color:var(--text-muted);text-align:center;letter-spacing:0.1em;text-transform:uppercase;margin-top:4px">Indigo Press</div>
+        </div>
+      </div>
+      <div class="brand-logo-card brand--adobe reveal" data-delay="240">
+        <div>
+          <div class="brand-logo-text">Adobe</div>
+          <div style="font-size:0.6rem;color:var(--text-muted);text-align:center;letter-spacing:0.1em;text-transform:uppercase;margin-top:4px">Partner</div>
+        </div>
+      </div>
+      <div class="brand-logo-card brand--epson reveal" data-delay="300">
+        <div>
+          <div class="brand-logo-text">Epson</div>
+          <div style="font-size:0.6rem;color:var(--text-muted);text-align:center;letter-spacing:0.1em;text-transform:uppercase;margin-top:4px">Certified</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     7. TESTIMONIALS
+════════════════════════════════════════ -->
+<section class="testimonials section" aria-labelledby="testimonialsHeading">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:0">
+      <div class="section-label" style="justify-content:center">Client Love</div>
+      <h2 class="section-title" id="testimonialsHeading">Trusted by <span>Leading Brands</span></h2>
+      <p class="section-subtitle">Don't just take our word for it — hear from the brands that trust PrintCraft with their most important impressions.</p>
+    </div>
+
+    <div class="testimonials-grid" style="margin-top:var(--space-12)">
+      <article class="testimonial-card reveal">
+        <div class="testimonial-stars">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="testimonial-text">"PrintCraft delivered our complete brand identity with exceptional quality. The business cards we received were absolutely stunning — our clients always comment on them."</p>
+        <div class="testimonial-author">
+          <div class="avatar-ring">S</div>
+          <div>
+            <div class="testimonial-name">Sarah Al-Mansoori</div>
+            <div class="testimonial-role">CEO, Luminary Consulting</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="testimonial-card reveal" style="transition-delay:0.1s">
+        <div class="testimonial-stars">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="testimonial-text">"The packaging PrintCraft designed for our product launch exceeded every expectation. The quality, the finish, the attention to detail — truly world-class."</p>
+        <div class="testimonial-author">
+          <div class="avatar-ring">M</div>
+          <div>
+            <div class="testimonial-name">Marcus Okafor</div>
+            <div class="testimonial-role">Creative Director, APEX Studio</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="testimonial-card reveal" style="transition-delay:0.2s">
+        <div class="testimonial-stars">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="testimonial-text">"From brochures to exhibition banners — PrintCraft handles everything with professionalism and speed. Fast turnaround without compromising on quality."</p>
+        <div class="testimonial-author">
+          <div class="avatar-ring">A</div>
+          <div>
+            <div class="testimonial-name">Aisha Patel</div>
+            <div class="testimonial-role">Marketing Head, TechVenture</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     8. WHY PRINTCRAFT
+════════════════════════════════════════ -->
+<section class="section section--mid" aria-labelledby="whyHeading">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:var(--space-12)">
+      <div class="section-label" style="justify-content:center">Why PrintCraft</div>
+      <h2 class="section-title" id="whyHeading">Built for <span>Excellence</span></h2>
+      <p class="section-subtitle">Four pillars that define every project we touch — from concept to delivery.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-6)">
+      <div class="card reveal" style="padding:var(--space-8);text-align:center">
+        <div class="icon-circle">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3 style="font-family:var(--font-display);font-size:var(--text-md);font-weight:var(--weight-bold);color:var(--text-primary);margin-bottom:var(--space-2)">Premium Quality</h3>
+        <p style="font-size:var(--text-xs);color:var(--text-muted);line-height:var(--leading-relaxed)">State-of-the-art HP Indigo presses, FSC-certified papers, and hand-checked finishing on every order.</p>
+      </div>
+
+      <div class="card reveal" style="padding:var(--space-8);text-align:center;transition-delay:0.1s">
+        <div class="icon-circle">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
+        </div>
+        <h3 style="font-family:var(--font-display);font-size:var(--text-md);font-weight:var(--weight-bold);color:var(--text-primary);margin-bottom:var(--space-2)">Transparent Pricing</h3>
+        <p style="font-size:var(--text-xs);color:var(--text-muted);line-height:var(--leading-relaxed)">Detailed quotes within 2 hours. No hidden fees, no surprises — just honest, competitive rates.</p>
+      </div>
+
+      <div class="card reveal" style="padding:var(--space-8);text-align:center;transition-delay:0.2s">
+        <div class="icon-circle">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3 style="font-family:var(--font-display);font-size:var(--text-md);font-weight:var(--weight-bold);color:var(--text-primary);margin-bottom:var(--space-2)">Fast Turnaround</h3>
+        <p style="font-size:var(--text-xs);color:var(--text-muted);line-height:var(--leading-relaxed)">Standard orders ship in 3–5 days. Express available in 24 hours. Same-day delivery across UAE.</p>
+      </div>
+
+      <div class="card reveal" style="padding:var(--space-8);text-align:center;transition-delay:0.3s">
+        <div class="icon-circle">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <h3 style="font-family:var(--font-display);font-size:var(--text-md);font-weight:var(--weight-bold);color:var(--text-primary);margin-bottom:var(--space-2)">Satisfaction Guaranteed</h3>
+        <p style="font-size:var(--text-xs);color:var(--text-muted);line-height:var(--leading-relaxed)">Free revisions until you're 100% happy. If it's not right, we reprint at no cost. No questions asked.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     9. CTA SECTION
+════════════════════════════════════════ -->
+<section class="cta-section section" aria-label="Call to action">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="section-label" style="justify-content:center;margin-bottom:var(--space-5)">Ready to Start?</div>
+      <h2 class="cta-title">Let's Build Something<br><span style="background:var(--grad-text-violet);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Extraordinary</span></h2>
+      <p class="cta-subtitle">Get a free quote within 24 hours. No commitment — just possibilities.</p>
+      <div class="cta-buttons">
+        <a href="contact.html" class="btn btn--primary btn--lg">Get Free Quote</a>
+        <a href="#products" class="btn btn--outline btn--lg">Browse Products</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     PRODUCT MODAL
+════════════════════════════════════════ -->
+<div class="product-modal-overlay" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalProductName" onclick="closeModalOnOverlay(event)">
+  <div class="product-modal">
+    <div class="product-modal__img-wrap">
+      <img class="product-modal__img" id="modalImg" src="" alt="">
+      <div class="product-modal__img-badge" id="modalBadges"></div>
+    </div>
+    <div class="product-modal__body">
+      <button class="product-modal__close" onclick="closeProductModal()" aria-label="Close product details"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      <div class="product-modal__category" id="modalCategory"></div>
+      <h2 class="product-modal__name" id="modalProductName"></h2>
+      <div class="product-modal__price-wrap">
+        <div class="product-modal__price-from">Starting from</div>
+        <div class="product-modal__price" id="modalPrice"></div>
+      </div>
+      <p class="product-modal__desc" id="modalDesc"></p>
+      <div class="product-modal__specs" id="modalSpecs"></div>
+      <div class="product-modal__actions">
+        <a href="contact.html" class="btn btn--primary btn--lg" style="flex:1;justify-content:center">Get a Quote →</a>
+        <a href="services.html" class="btn btn--outline">Learn More</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JS -->
+<script src="js/main.js"></script>
+<script src="js/animations.js" type="module"></script>
+<script>
+/* ══════════════════════════════
+   CATALOG FILTERING & MODAL
+══════════════════════════════ */
+
+const products = Array.from(document.querySelectorAll('#productsGrid .product-card'));
+let activeCategory = 'all';
+let activePrintType = 'all';
+let activeBusinessNeed = 'all';
+
+// ── Category Tabs ──
+document.querySelectorAll('.cat-tab').forEach(tab => {
+  tab.addEventListener('click', function() {
+    document.querySelectorAll('.cat-tab').forEach(t => {
+      t.classList.remove('active');
+      t.setAttribute('aria-selected', 'false');
+    });
+    this.classList.add('active');
+    this.setAttribute('aria-selected', 'true');
+    activeCategory = this.dataset.category;
+    applyFilters();
+  });
+});
+
+// ── Filter Chips ──
+document.querySelectorAll('.filter-chip').forEach(chip => {
+  chip.addEventListener('click', function() {
+    const filterType = this.dataset.filter;
+    // Deactivate siblings
+    document.querySelectorAll(`.filter-chip[data-filter="${filterType}"]`).forEach(c => c.classList.remove('active'));
+    this.classList.add('active');
+    if (filterType === 'printType') activePrintType = this.dataset.value;
+    if (filterType === 'businessNeed') activeBusinessNeed = this.dataset.value;
+    applyFilters();
+  });
+});
+
+function filterByNeed(need) {
+  // Scroll to products
+  document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+  // Activate the business need filter
+  document.querySelectorAll('.filter-chip[data-filter="businessNeed"]').forEach(c => c.classList.remove('active'));
+  const chip = document.querySelector(`.filter-chip[data-filter="businessNeed"][data-value="${need}"]`);
+  if (chip) chip.classList.add('active');
+  activeBusinessNeed = need;
+  // Reset category
+  activeCategory = 'all';
+  document.querySelectorAll('.cat-tab').forEach(t => {
+    t.classList.remove('active');
+    t.setAttribute('aria-selected', 'false');
+  });
+  document.getElementById('cat-all').classList.add('active');
+  document.getElementById('cat-all').setAttribute('aria-selected', 'true');
+  applyFilters();
+}
+
+function clearAllFilters() {
+  activeCategory = 'all';
+  activePrintType = 'all';
+  activeBusinessNeed = 'all';
+  document.querySelectorAll('.cat-tab').forEach(t => {
+    t.classList.remove('active');
+    t.setAttribute('aria-selected', 'false');
+  });
+  document.getElementById('cat-all').classList.add('active');
+  document.getElementById('cat-all').setAttribute('aria-selected', 'true');
+  document.querySelectorAll('.filter-chip[data-filter="printType"]').forEach(c => c.classList.remove('active'));
+  document.querySelector('.filter-chip[data-filter="printType"][data-value="all"]').classList.add('active');
+  document.querySelectorAll('.filter-chip[data-filter="businessNeed"]').forEach(c => c.classList.remove('active'));
+  document.querySelector('.filter-chip[data-filter="businessNeed"][data-value="all"]').classList.add('active');
+  applyFilters();
+}
+
+function applyFilters() {
+  let visible = 0;
+  products.forEach(card => {
+    const catMatch = activeCategory === 'all' ||
+      card.dataset.category === activeCategory ||
+      (activeCategory === 'popular' && card.dataset.tags.includes('popular')) ||
+      (activeCategory === 'bestseller' && card.dataset.tags.includes('bestseller'));
+
+    const printMatch = activePrintType === 'all' ||
+      (card.dataset.printType && card.dataset.printType.includes(activePrintType));
+
+    const needMatch = activeBusinessNeed === 'all' ||
+      (card.dataset.businessNeed && card.dataset.businessNeed.includes(activeBusinessNeed));
+
+    const show = catMatch && printMatch && needMatch;
+    if (show) {
+      card.classList.remove('hidden');
+      visible++;
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+
+  // No results message
+  let noRes = document.querySelector('.no-results');
+  if (visible === 0 && !noRes) {
+    noRes = document.createElement('div');
+    noRes.className = 'no-results';
+    noRes.innerHTML = '<h3>No products found</h3><p>Try adjusting your filters or <button onclick="clearAllFilters()" class="filter-clear" style="color:var(--violet-light);font-size:inherit;text-decoration:underline;">clear all filters</button></p>';
+    document.getElementById('productsGrid').appendChild(noRes);
+  } else if (visible > 0 && noRes) {
+    noRes.remove();
+  }
+
+  // Update count
+  document.getElementById('resultsCount').textContent = visible;
+}
+
+// ── Sort ──
+function sortProducts(value) {
+  const grid = document.getElementById('productsGrid');
+  const cards = Array.from(grid.querySelectorAll('.product-card'));
+  if (value === 'price-asc') {
+    cards.sort((a,b) => parseInt(a.dataset.price) - parseInt(b.dataset.price));
+  } else if (value === 'price-desc') {
+    cards.sort((a,b) => parseInt(b.dataset.price) - parseInt(a.dataset.price));
+  } else if (value === 'popular') {
+    cards.sort((a,b) => {
+      const ap = a.dataset.tags.includes('popular') ? 1 : 0;
+      const bp = b.dataset.tags.includes('popular') ? 1 : 0;
+      return bp - ap;
+    });
+  }
+  cards.forEach(c => grid.appendChild(c));
+}
+
+// ── Product Modal ──
+function openProductModal(card) {
+  const modal = document.getElementById('productModal');
+  const name = card.dataset.name;
+  const desc = card.dataset.desc;
+  const price = card.dataset.price;
+  const img = card.querySelector('.product-card__img');
+  const category = card.querySelector('.product-card__category').textContent;
+  const specs = JSON.parse(card.dataset.specs || '[]');
+  const badges = card.querySelector('.product-card__badge');
+
+  document.getElementById('modalImg').src = img ? img.src : '';
+  document.getElementById('modalImg').alt = name;
+  document.getElementById('modalProductName').textContent = name;
+  document.getElementById('modalDesc').textContent = desc;
+  document.getElementById('modalPrice').textContent = 'AED ' + price;
+  document.getElementById('modalCategory').textContent = category;
+
+  // Badges
+  const badgeWrap = document.getElementById('modalBadges');
+  badgeWrap.innerHTML = badges ? badges.innerHTML : '';
+
+  // Specs
+  const specsEl = document.getElementById('modalSpecs');
+  specsEl.innerHTML = specs.map(s => `
+    <div class="product-modal__spec">
+      <div class="product-modal__spec-label">${s[0]}</div>
+      <div class="product-modal__spec-value">${s[1]}</div>
+    </div>
+  `).join('');
+
+  modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeProductModal() {
+  document.getElementById('productModal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function closeModalOnOverlay(e) {
+  if (e.target === document.getElementById('productModal')) closeProductModal();
+}
+
+// Close modal on Escape key
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeProductModal();
+});
+
+// Initialize count
+document.getElementById('resultsCount').textContent = products.length;
+</script>
+
+</body>
+</html>
